@@ -5,7 +5,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       SPARK_LOCAL_IP: 127.0.0.1
     steps:
@@ -23,7 +23,13 @@ jobs:
         run: |
           set -o pipefail
           python benchmark.py --sizes 10000 100000 1000000 --partitions 4 16 --repeats 3 | tee resultados.jsonl
+      - name: Benchmark histórico sintético
+        run: |
+          set -o pipefail
+          python benchmark_realistic.py | tee realistic-results.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-pyspark
-          path: resultados.jsonl
+          path: |
+            resultados.jsonl
+            realistic-results.jsonl
