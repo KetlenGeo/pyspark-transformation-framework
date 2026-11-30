@@ -58,4 +58,22 @@ O benchmark compara duas estratégias de deduplicação em Spark local, com orig
 
 Transformações de DataFrames e reconstrução de histórico a partir de eventos fictícios. A persistência e a orquestração são responsabilidades da aplicação consumidora.
 
-**Validação em andamento:** resultados serão apresentados após execução confirmada dos testes e medições.
+## Resultados da validação
+
+Seis testes funcionais aprovados e 36 medições concluídas no [GitHub Actions](https://github.com/KetlenGeo/pyspark-transformation-framework/actions/runs/46537493793), sobre o commit `0da115983c24d14efad948f412c07e3b1aeae2bc`.
+
+Ambiente: Spark 4.0.1, Python 3.11.18, Linux, local[2], AQE desativado. Origem sintética em cache; três repetições por estratégia e configuração.
+
+| Registros | Partições | row_number (s) | max_by (s) | Redução de tempo com row_number |
+| ---: | ---: | ---: | ---: | ---: |
+| 10000 | 4 | 0.131 | 0.139 | 5.9% |
+| 10000 | 16 | 0.137 | 0.138 | 0.5% |
+| 100000 | 4 | 0.107 | 0.124 | 14.1% |
+| 100000 | 16 | 0.127 | 0.134 | 5.5% |
+| 1000000 | 4 | 0.205 | 0.303 | 32.4% |
+| 1000000 | 16 | 0.239 | 0.310 | 23.1% |
+
+A estratégia de janela apresentou menor mediana nos seis cenários. Em um milhão de registros, quatro partições produziram a menor mediana para ambas as estratégias. A diferença depende da distribuição das chaves, volume, cache e recursos. A medição não inclui leitura externa, persistência final ou execução em cluster; não foram medidos volumes de shuffle ou memória diretamente.
+
+[Amostras individuais e metadados](benchmarks/resultados.jsonl).
+
