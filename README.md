@@ -77,3 +77,16 @@ A estratégia de janela apresentou menor mediana nos seis cenários. Em um milh�
 
 [Amostras individuais e metadados](benchmarks/resultados.jsonl).
 
+## Validação com histórico sintético de clientes
+
+O [GitHub Actions](https://github.com/KetlenGeo/pyspark-transformation-framework/actions/runs/46540945257) aprovou oito testes funcionais e concluiu 63 medições (36 básicas e 27 ampliadas) no commit `10d4c5d77a5e40a4bcb24c7dd0a4fd02f9a9eb30`. O cenário inclui 11 colunas, eventos atrasados, reenvios, atributos nulos, evolução de schema e chaves desbalanceadas.
+
+| Eventos integrados | row_number (s) | max_by (s) | SCD2 (s) | Versões históricas |
+| ---: | ---: | ---: | ---: | ---: |
+| 10990 | 0.251 | 0.313 | 0.907 | 3000 |
+| 109990 | 0.250 | 0.309 | 0.974 | 30000 |
+| 1099990 | 0.617 | 0.908 | 2.691 | 300000 |
+
+No maior cenário, row_number reduziu o tempo mediano em 32.0% frente a max_by. As estratégias de deduplicação produziram resultados equivalentes; SCD2 é medido separadamente e inclui validação interna. O log integrado estava em cache, Spark local[2], AQE ativo e quatro partições de shuffle configuradas. Os tempos incluem a agregação de contagem e checksum, mas não a integração inicial ou persistência externa.
+
+[Metodologia](benchmarks/cenario-clientes.md) · [Medições originais](benchmarks/realistic-results.jsonl).
