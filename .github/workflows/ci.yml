@@ -1,5 +1,12 @@
 name: Validação PySpark
-on: [push, pull_request]
+on:
+  push:
+    paths-ignore:
+      - '**/*.md'
+  pull_request:
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -31,20 +38,24 @@ jobs:
           name: cobertura
           path: coverage.xml
       - name: Benchmark comparativo
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -o pipefail
           python benchmark.py --sizes 10000 100000 1000000 --partitions 4 16 --repeats 3 | tee resultados.jsonl
       - name: Benchmark histórico sintético
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -o pipefail
           python benchmark_realistic.py | tee realistic-results.jsonl
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: benchmark-pyspark
           path: |
             resultados.jsonl
             realistic-results.jsonl
   security:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

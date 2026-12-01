@@ -90,3 +90,7 @@ O [GitHub Actions](https://github.com/KetlenGeo/pyspark-transformation-framework
 No maior cenário, row_number reduziu o tempo mediano em 32.0% frente a max_by. As estratégias de deduplicação produziram resultados equivalentes; SCD2 é medido separadamente e inclui validação interna. O log integrado estava em cache, Spark local[2], AQE ativo e quatro partições de shuffle configuradas. Os tempos incluem a agregação de contagem e checksum, mas não a integração inicial ou persistência externa.
 
 [Metodologia](benchmarks/cenario-clientes.md) · [Medições originais](benchmarks/realistic-results.jsonl).
+
+## Revisão de qualidade de código
+
+A revisão funcional com Ruff e cobertura de testes foi concluída no [GitHub Actions](https://github.com/KetlenGeo/pyspark-transformation-framework/actions/runs/46547227147). Cobertura de linhas observada na revisão: 87%. A cobertura não comprova ausência de defeitos. A validação automática executa testes e análise estática em alterações de código; verificações de segurança e benchmarks podem ser acionadas manualmente em Actions. Os resultados históricos permanecem associados aos commits e ambientes originais.
