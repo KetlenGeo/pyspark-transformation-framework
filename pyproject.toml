@@ -1,0 +1,13 @@
+[tool.ruff]
+target-version = "py310"
+exclude = [".deps"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", ".deps/*", "benchmark*.py", "demo.py", "bootstrap.py"]
+
+[tool.coverage.report]
+show_missing = true
